@@ -7,7 +7,7 @@ const categoriesEndpoint = "/categories/";
  * Fetch all categories
  * @returns Promise with categories data
  */
-export const fetchCategories = async (): Promise<CategoriesResponse | null> => {
+export const fetchCategories = async (revalidate?: number): Promise<CategoriesResponse | null> => {
     try {
         const response = await fetchInstance<CategoriesResponse>(
             categoriesEndpoint,
@@ -16,7 +16,8 @@ export const fetchCategories = async (): Promise<CategoriesResponse | null> => {
                 headers: {
                     "accept": "application/json",
                 },
-            }
+                next: { revalidate: revalidate },
+            },
         );
 
         if (response.status === 200 && response.data) {
@@ -70,9 +71,9 @@ export const fetchCategoryById = async (
  * Fetch categories filtered for homepage display
  * @returns Promise with categories that have show_on_homepage = true
  */
-export const fetchHomepageCategories = async (): Promise<CategoriesResponse | null> => {
+export const fetchHomepageCategories = async (revalidate?: number): Promise<CategoriesResponse | null> => {
     try {
-        const response = await fetchCategories();
+        const response = await fetchCategories(revalidate);
 
         if (response && response.data) {
             // Filter categories that should be shown on homepage

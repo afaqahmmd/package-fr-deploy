@@ -26,6 +26,7 @@ export const fetchAllProductsReviews = async (
                 headers: {
                     accept: "application/json",
                 },
+                next: { revalidate: 120 },
             }
         );
 

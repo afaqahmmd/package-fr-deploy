@@ -1,17 +1,10 @@
 import "server-only";
+// import { fetchPackages } from "../api/packages";
 import {
-    // fetchBestSellerProducts,
-    // fetchPopularProducts,
-    // fetchOrganicProducts,
-    // fetchSpecialOffers,
-    // fetchPackages,
-    // fetchBanners,
-    // fetchCustomerReviews,
     fetchHomepageCategories,
 } from "@/src/lib/api/home";
 import { fetchBestSellerProducts, fetchOrganicProducts, fetchPopularProducts } from "../api/products";
-// import { fetchPackages } from "../api/packages";
-// import { spec } from "node:test/reporters";
+
 import { fetchAllProductsReviews } from "../api/reviews";
 export async function getHomepageData() {
     const [
@@ -24,7 +17,7 @@ export async function getHomepageData() {
         // packages,
         // banners,
     ] = await Promise.all([
-        fetchHomepageCategories(),
+        fetchHomepageCategories(60),
         fetchBestSellerProducts(),
         fetchPopularProducts(),
         fetchOrganicProducts(),
@@ -42,14 +35,6 @@ export async function getHomepageData() {
         specialOffers: [],
         packages: [],
         reviews: reviews?.results?.data || [],
-        // categories: categories?.data || [],
-        // bestSellers: bestSellers?.results?.data || [],
-        // popular: popular?.results?.data || [],
-        // organic: organic?.results?.data || [],
-        // specialOffers: specialOffers?.results?.data || [],
-        // packages: packages || [],
-        // banners: banners?.data || [],
-        // reviews: reviews?.results?.data || [],
     };
 }
 
